@@ -1,0 +1,38 @@
+[package]
+name = "wtsweep"
+version = "0.1.0"
+edition = "2024"
+description = "Universal cross-platform Git worktree cleaner, build-artifact stripper, and safe local WIP checkpointer"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/KB01111/wtsweep"
+homepage = "https://github.com/KB01111/wtsweep"
+keywords = ["git", "worktree", "cleanup", "cli", "devtools"]
+categories = ["command-line-utilities", "development-tools"]
+readme = "README.md"
+
+[[bin]]
+name = "wtsweep"
+path = "src/main.rs"
+
+[[bin]]
+name = "cargo-wtsweep"
+path = "src/bin/cargo-wtsweep.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+comfy-table = "7"
+directories = "6"
+globset = "0.4"
+owo-colors = "4"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+toml = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
